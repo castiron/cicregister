@@ -308,7 +308,7 @@ class LoginController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 	{
 		// handle flash messages
 		$messages = $this->controllerContext->getFlashMessageQueue()->getAllMessages();
-		if (count($messages) > 0) {
+		if (count($messages ?? []) > 0) {
 			$this->view->assign('hasMessages', true);
 			$this->view->assign('messages', $messages);
 			$this->controllerContext->getFlashMessageQueue()->getAllMessagesAndFlush();
